@@ -48,4 +48,4 @@ Publication volume peaked in 2024 (31 papers). Papers published in 2018 accumula
 - [Evidence and reading priorities](docs/evidence.md): how to interpret the results alongside eight comparisons from Table II.
 - [Full expected values](reference/expected.csv) and [annual benchmark](reference/annual.csv).
 
-This is a new R implementation of the analyses in *Bibliographic investigation* (sections 1–14) and *Evaluating the Contribution of EOG and EMG to EEG-Based Sleep-Stage Classification* (sections II–IV). The original work used OpenRefine, Python and Biblioshiny. The R code reproduces the quantitative results independently; exploratory maps use documented settings rather than an undocumented GUI session.
+The original work used OpenRefine, R and Biblioshiny. The R code reproduces the quantitative results independently; exploratory maps use documented settings rather than an undocumented GUI session.
