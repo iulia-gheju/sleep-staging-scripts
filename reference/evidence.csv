@@ -1,0 +1,9 @@
+study,doi,design,question_for_appraisal
+Chambon 2018,10.1109/TNSRE.2018.2813138,Multimodal temporal network,Is temporal context fixed when channels change?
+Jain and Ramakrishnan 2024,10.1109/JBHI.2023.3339713,Four signal configurations plus selective use,Which stage confusions change?
+Ellis 2021,10.1109/EMBC46164.2021.9630506,Replace inputs after training,Does this test reliance rather than retraining?
+Zhang 2024,10.3390/brainsci14121201,EEG and EOG across four datasets,Are channel counts and scoring rules comparable?
+Zhu 2023,10.3390/bioengineering10050573,EEG content coupled into EOG,Can eye movements be separated from EEG content?
+Choi 2023,10.1177/20552076231163783,XGBoost with signal and window variations,Does the window change with the signals?
+Sharma 2022,10.3390/ijerph19127176,Wavelet and entropy features,Is the benefit specific to one modelling approach?
+Satapathy 2024,10.1186/s12911-024-02522-2,Epoch versus participant partitions,Are repeated nights held out together?

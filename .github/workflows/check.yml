@@ -1,0 +1,19 @@
+name: Check R replication
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    container: rocker/r-ver:4.5.0
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: Rscript --vanilla tests/check.R
+      - run: Rscript --vanilla run.R public
+      - uses: actions/upload-artifact@v4
+        with:
+          name: public-results
+          path: output/public/
+          if-no-files-found: error
