@@ -40,10 +40,7 @@ TITLE-ABS-KEY(
 )
 ```
 
-An exploratory Q3 run was reported as 70 results. The exact filter state and its correspondence to individual files are unknown. Do not add 70 to the export totals.
-
-Q4. Proposed follow-up for stage-specific errors. No completed run or yield is documented. It contributes no separately claimed records.
-
+Q4. Proposed follow-up for stage-specific errors.
 ```text
 TITLE-ABS-KEY(
   ("sleep staging" OR "sleep stage classification")
@@ -74,7 +71,7 @@ The spreadsheets do not provide a one-to-one mapping between queries and files. 
 
 ## PRISMA 2020 reporting crosswalk
 
-The recorded steps support a partial selection audit. They do not establish complete systematic-review reporting. See the [official checklist](https://www.prisma-statement.org/prisma-2020-checklist) and [flow guidance](https://www.prisma-statement.org/prisma-2020-flow-diagram), accessed 13 December 2026.
+The recorded steps support a partial selection audit. They do not establish complete systematic-review reporting. See the [official checklist](https://www.prisma-statement.org/prisma-2020-checklist) and [flow guidance](https://www.prisma-statement.org/prisma-2020-flow-diagram).
 
 | Item | Evidence or limitation |
 |---|---|
@@ -86,4 +83,3 @@ The recorded steps support a partial selection audit. They do not establish comp
 | 17: characteristics | Eight preliminary comparisons in [the evidence sheet](../reference/evidence.csv); not a complete extraction of all records. |
 | 27: availability | Public summaries and code; record-level Scopus data require access. |
 
-No risk-of-bias assessment, formal certainty grading or complete full-text exclusion register is claimed.
