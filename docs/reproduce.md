@@ -41,8 +41,6 @@ Use Scopus CSV with all available fields, especially citation information, bibli
 | Updated_bibliography.csv | 174 | Alternative consolidated input, not a fifth export |
 | Selected_bibliography_45.csv | 45 | Optional shortlist only, never appended to the corpus |
 
-Mandatory headers: `Title`, `Year`, `Document Type`, `Source title`, `Cited by`, `Author(s) ID` and at least one usable `DOI` or `EID` per row. Optional: `Author full names`, `Author Keywords`, `Index Keywords`, `References`, `Affiliations`, `Language of Original Document`. The richer consolidated CSV has 45 columns. A basic 20-column merge cannot recover the missing keywords and affiliations.
-
 ## 4. Choose one private route
 
 Reconstruct from the four original files:
