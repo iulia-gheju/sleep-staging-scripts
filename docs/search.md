@@ -50,7 +50,7 @@ TITLE-ABS-KEY(
 )
 ```
 
-The later terminology review used [MeSH](https://www.nlm.nih.gov/mesh/introduction.html) as a reference for Sleep Stages, Electroencephalography, Electrooculography, Electromyography, Polysomnography and Deep Learning. This was a retrospective check, not an original filter. Learning terms were optional because requiring them would narrow retrieval.
+The later terminology review used [MeSH](https://www.nlm.nih.gov/mesh/introduction.html) as a reference for Sleep Stages, Electroencephalography, Electrooculography, Electromyography, Polysomnography and Deep Learning. 
 
 ## Selection and the discrepancy in the historical merge
 
