@@ -1,0 +1,67 @@
+[
+  {
+    "op": "core/text-transform",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "Author Keywords",
+    "expression": "grel:if(isBlank(value),value,uniques(forEach(value.split(\";\"),t,with(t.trim().toLowercase(),s,if(or(or(or(s == \"electromyogram (emg)\",s == \"electromyogram\"),s == \"electromyography\"),s == \"electromyography (emg)\"),\"emg\",if(or(or(or(or(or(or(s == \"electrooculogram (eog)\",s == \"electro-oculogram (eog)\"),s == \"electrooculography (eog)\"),s == \"electrooculography\"),s == \"electro-oculography\"),s == \"electrooculogram\"),s == \"electrooculo- graphy\"),\"eog\",if(or(or(or(or(s == \"electroencephalography\",s == \"electroencephalogram\"),s == \"electroencephalogram (eeg)\"),s == \"electroencephalography (eeg)\"),s == \"eeg (electroencephalography)\"),\"eeg\",s)))))).join(\"; \"))",
+    "onError": "keep-original",
+    "repeat": false,
+    "repeatCount": 10,
+    "description": "Standardize Author Keywords"
+  },
+  {
+    "op": "core/text-transform",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "Index Keywords",
+    "expression": "grel:if(isBlank(value),value,uniques(forEach(value.split(\";\"),t,with(t.trim().toLowercase(),s,if(or(or(or(s == \"electromyogram (emg)\",s == \"electromyogram\"),s == \"electromyography\"),s == \"electromyography (emg)\"),\"emg\",if(or(or(or(or(or(or(s == \"electrooculogram (eog)\",s == \"electro-oculogram (eog)\"),s == \"electrooculography (eog)\"),s == \"electrooculography\"),s == \"electro-oculography\"),s == \"electrooculogram\"),s == \"electrooculo- graphy\"),\"eog\",if(or(or(or(or(s == \"electroencephalography\",s == \"electroencephalogram\"),s == \"electroencephalogram (eeg)\"),s == \"electroencephalography (eeg)\"),s == \"eeg (electroencephalography)\"),\"eeg\",s)))))).join(\"; \"))",
+    "onError": "keep-original",
+    "repeat": false,
+    "repeatCount": 10,
+    "description": "Standardize Index Keywords"
+  },
+  {
+    "op": "core/text-transform",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "Authors",
+    "expression": "grel:if(isBlank(value),value,forEach(value.split(\";\"),t,t.trim().replace(/^Yucelbas\\b/,\"Yücelbaş\").replace(/^Ozsen\\b/,\"Özşen\").replace(/^Leppanen\\b/,\"Leppänen\").replace(/^Yücelbaş, Cuneyt /,\"Yücelbaş, Cüneyt \").replace(/^Yosunkaya, Sebnem /,\"Yosunkaya, Şebnem \")).join(\"; \"))",
+    "onError": "keep-original",
+    "repeat": false,
+    "repeatCount": 10,
+    "description": "Standardize Authors"
+  },
+  {
+    "op": "core/text-transform",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "Author full names",
+    "expression": "grel:if(isBlank(value),value,forEach(value.split(\";\"),t,t.trim().replace(/^Yucelbas\\b/,\"Yücelbaş\").replace(/^Ozsen\\b/,\"Özşen\").replace(/^Leppanen\\b/,\"Leppänen\").replace(/^Yücelbaş, Cuneyt /,\"Yücelbaş, Cüneyt \").replace(/^Yosunkaya, Sebnem /,\"Yosunkaya, Şebnem \")).join(\"; \"))",
+    "onError": "keep-original",
+    "repeat": false,
+    "repeatCount": 10,
+    "description": "Standardize Author full names"
+  },
+  {
+    "op": "core/text-transform",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "Affiliations",
+    "expression": "grel:if(isBlank(value),value,uniques(forEach(value.split(\";\"),t,t.trim().replace(/\\s+/,\" \").replace(\"(IITRAM), Ahmedabad, 380026, India\",\"(IITRAM), Ahmedabad, India\"))).join(\"; \"))",
+    "onError": "keep-original",
+    "repeat": false,
+    "repeatCount": 10,
+    "description": "Standardize Affiliations"
+  }
+]

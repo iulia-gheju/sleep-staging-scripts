@@ -1,0 +1,25 @@
+% One connection per pair of themes with at least one shared keyword.
+\newcommand{\themeflow}{%
+\begin{tikzpicture}[font=\sffamily\small,text=ink]
+\foreach \side/\x/\anch/\col/\years in {early/0/east/pine/2015--2019,late/7/west/iris/2020--2024}{
+  \pgfplotstableread[col sep=semicolon]{\plotdir/\side.csv}\sideitems
+  \pgfplotstablegetrowsof{\sideitems}
+  \pgfmathtruncatemacro{\items}{\pgfplotsretval}
+  \node[anchor=\anch,font=\sffamily\bfseries,text=\col] at (\x,.3){\years};
+  \foreach \j in {1,...,\items}{
+    \pgfmathtruncatemacro{\idx}{\j-1}
+    \pgfplotstablegetelem{\idx}{label}\of\sideitems
+    \edef\word{\pgfplotsretval}
+    \coordinate (\side\j) at (\x,{-5*(\j-.5)/\items});
+    \node[anchor=\anch,text=\col,inner xsep=7pt] at (\side\j){\word};
+    \fill[\col] (\side\j) circle (3pt);
+  }
+}
+\pgfplotstableread[col sep=semicolon]{\plotdir/links.csv}\linkdata
+\pgfplotstableforeachcolumnelement{shared}\of\linkdata\as\weight{%
+  \pgfplotstablegetelem{\pgfplotstablerow}{early}\of\linkdata\edef\src{\pgfplotsretval}
+  \pgfplotstablegetelem{\pgfplotstablerow}{late}\of\linkdata\edef\dst{\pgfplotsretval}
+  \draw[ocean,opacity=.55,line width={1.7*\weight pt}]
+    (early\src) to[out=0,in=180] (late\dst);
+}
+\end{tikzpicture}}

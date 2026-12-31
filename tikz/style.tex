@@ -1,0 +1,21 @@
+\usepackage{tikz,pgfplots,pgfplotstable,graphicx}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\pgfplotsset{compat=1.18}
+\definecolor{ink}{HTML}{10353C}
+\definecolor{pine}{HTML}{006F63}
+\definecolor{rust}{HTML}{AD461F}
+\definecolor{iris}{HTML}{534D98}
+\definecolor{ocean}{HTML}{226395}
+\definecolor{gridline}{HTML}{D6E4E1}
+\tikzset{
+  step/.style={draw=#1,fill=#1!4,rounded corners=3pt,line width=.9pt,
+     align=left,text=ink,font=\sffamily\small,text width=4.2cm,
+     minimum height=2.05cm,inner sep=8pt},
+  link/.style={-{Stealth[length=2.2mm]},draw=ink!75,line width=.85pt},
+  detail/.style={step=#1,text width=4.15cm,minimum height=1.8cm}}
+\newcommand{\phase}[3]{{\color{#1}\bfseries #2}\\[4pt]#3}
+\providecommand{\plotdir}{aggregate/plots}
+\pgfplotsset{sleep/.style={axis line style={draw=gridline},
+  tick style={draw=none},font=\sffamily\small,tick label style={text=ink},
+  ymajorgrids,grid style={gridline},axis lines*=left,
+  width=15cm,height=6.4cm,scale only axis,clip=false}}

@@ -1,0 +1,28 @@
+% Include in the paper body. Requires \usepackage{url} or hyperref.
+\section{Reproducibility}
+The search strings, selection audit, OpenRefine operations, R scripts and
+plot tables are available at
+\url{https://github.com/iulia-gheju/sleep-staging-scripts}.
+The four Scopus exports contained 275 rows. The saved merge retained
+174 records and an independent identifier-based audit retained 175.
+A same-title record from 2010 accounts for the difference.
+Both paths yielded the same 144 publications from 2015 to 2024.
+
+We applied the archived OpenRefine 3.9.3 operations to the saved merge.
+We standardized author and index keywords separately, checked name variants
+against Scopus author identifiers and harmonized selected affiliations.
+A second application to a fresh copy produced an identical CSV.
+The number of distinct author keywords decreased from 260 to 245.
+Only 78 publications had author keywords, so keyword frequencies cannot
+establish which signals were used experimentally.
+
+The curated run used R 4.5.0 and Bibliometrix 5.6.0. After eligibility
+checks, an R converter serialized the Scopus metadata as tagged plaintext.
+The import verified identifiers, publication years and citation counts.
+We calculated performance indicators and networks, and mapped author
+keywords using Louvain clustering with a maximum of 40 terms and seed 1234.
+We linked themes from 2015--2019 and 2020--2024 by shared keywords.
+TikZ and PGFPlots read the exported aggregate tables directly.
+The public tables permit figure reproduction; the full analysis requires
+authorized access to record-level exports. The eight-study comparison
+was conducted separately from the automated bibliometric analysis.

@@ -1,0 +1,13 @@
+\begin{tikzpicture}[node distance=7mm and 7mm]
+\node[step=ocean] (a) {\phase{ocean}{01 \enspace Question}{What changes when EOG or EMG is added to EEG?}};
+\node[step=ocean,right=of a] (b) {\phase{ocean}{02 \enspace Search}{Four Scopus exports, 275 rows. Scholar for exploration.}};
+\node[step=ocean,right=of b] (c) {\phase{ocean}{03 \enspace Consolidate}{Audit DOI and EID matches. Use the saved 174-row merge.}};
+\node[step=rust,below=of c] (d) {\phase{rust}{04 \enspace Curate}{OpenRefine: harmonize both keyword fields, names and affiliations.}};
+\node[step=rust,left=of d] (e) {\phase{rust}{05 \enspace Select and convert}{Apply eligibility rules. Convert 144 papers to tagged text in R.}};
+\node[step=pine,left=of e] (f) {\phase{pine}{06 \enspace Measure}{Check publication trends, citations, authors, institutions and terms.}};
+\node[step=pine,below=of f] (g) {\phase{pine}{07 \enspace Map the field}{Compare themes across periods, co-citations and collaboration links.}};
+\node[step=iris,right=of g] (h) {\phase{iris}{08 \enspace Appraise evidence}{Compare eight studies by signal set, dataset, validation and errors.}};
+\node[step=iris,right=of h] (i) {\phase{iris}{09 \enspace Report and plan}{Publish aggregate plots and code. Design a paired comparison on identical epochs.}};
+\foreach \s/\t in {a/b,b/c,c/d,d/e,e/f,f/g,g/h,h/i}
+  \draw[link] (\s)--(\t);
+\end{tikzpicture}

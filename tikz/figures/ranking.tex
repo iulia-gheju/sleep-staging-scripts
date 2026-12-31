@@ -1,0 +1,18 @@
+% #1 file stem, #2 accent color
+\newcommand{\rankingplot}[2]{%
+\begingroup
+\pgfplotstableread[col sep=semicolon]{\plotdir/#1.csv}\rankdata
+\pgfplotstablegetrowsof{\rankdata}
+\pgfmathsetmacro{\toprow}{\pgfplotsretval-0.5}
+\pgfplotstablegetelem{0}{papers}\of\rankdata
+\pgfmathsetmacro{\maxpapers}{1.14*\pgfplotsretval}
+\begin{tikzpicture}
+\begin{axis}[sleep,xbar,xmin=0,xmax=\maxpapers,ymin=-.5,ymax=\toprow,
+ y dir=reverse,ytick=data,yticklabels from table={\rankdata}{label},
+ yticklabel style={font=\sffamily\small,align=right,text width=6.7cm},
+ width=8.5cm,height=6.4cm,bar width=10pt,ymajorgrids=false,
+ xtick=\empty,axis lines=none,hide y axis=false,axis y line*=left,
+ nodes near coords,nodes near coords style={font=\bfseries\small,text=ink}]
+\addplot[fill=#2,draw=none] table[x=papers,y expr=\coordindex]{\rankdata};
+\end{axis}
+\end{tikzpicture}\endgroup}

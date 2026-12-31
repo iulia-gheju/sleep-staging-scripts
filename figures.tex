@@ -1,0 +1,59 @@
+% !TeX program = xelatex
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm,headheight=15pt]{geometry}
+\usepackage{fontspec}
+\setsansfont{Latin Modern Sans}
+\input{tikz/style}
+\input{tikz/figures/annual}
+\input{tikz/figures/ranking}
+\input{tikz/figures/themes}
+\input{tikz/figures/evolution}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\newcommand{\chapterline}[2]{\noindent{\small\bfseries\color{pine}SLEEP SIGNALS \quad / \quad #1 \hfill 2015--2024}\par
+\vspace{2mm}{\color{gridline}\hrule height 1pt}\vspace{5mm}
+{\LARGE\bfseries #2}\par\vspace{5mm}}
+\newcommand{\panel}[3]{{\large\bfseries #1}\par\vspace{2mm}
+{\centering #2\par}\vspace{1mm}{\small\color{ink!80}#3\par}\vspace{5mm}}
+\newcommand{\finding}[1]{\par\vfill\begingroup\setlength{\fboxsep}{10pt}%
+\colorbox{pine!6}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}\sffamily #1}}\par\endgroup}
+\begin{document}
+\sffamily\color{ink}
+\chapterline{01 \quad METHODS}{From research question to evidence}
+\panel{Review workflow}{\resizebox{\linewidth}{!}{\input{tikz/workflow}}}{The eight studies inform the proposed experiment. No classifier was trained in this review.}
+\panel{How the records were selected}{\resizebox{.65\linewidth}{!}{\input{tikz/selection}}}{The two paths differ by one 2010 record before filtering. The final set is identical. Counts describe bibliographic records, not full-text screening.}
+\newpage
+\chapterline{02 \quad REPRODUCTION}{From curated records to charts}
+\panel{Processing the saved merge}{\input{tikz/analysis}}{The text format uses WoS field tags for compatibility. The source of all records is Scopus.}
+\panel{Document types}{\rankingplot{document_types}{pine}}{Each paper contributes to one category.}
+\newpage
+\chapterline{03 \quad TRENDS}{Publication volume and citation counts}
+\panel{Annual production}{\annualplot{papers}{Publications}{pine,thick,mark=*,mark size=3pt}}{Year of publication in the selected corpus.}
+\finding{The later five years account for 109 of 144 papers. Publication volume peaked in 2024, while papers from 2018 accumulated the most citations.}
+\vfill
+\panel{Citations by publication year}{\annualplot{citations}{Recorded citations}{ybar,bar width=17pt,fill=ocean,draw=ocean}}{These are total citations recorded at export, grouped by the year the papers appeared. Older papers have had longer to accumulate citations.}
+\newpage
+\chapterline{04 \quad CONTRIBUTORS}{Sources and authors}
+\panel{Publication sources}{\rankingplot{sources}{ocean}}{Publication counts for the first six source titles, with alphabetical ordering for ties.}
+\finding{The 144 publications appeared in 98 sources. The most frequent outlet contributed six papers, while the most prolific author contributed to 14.}
+\vfill
+\panel{Authors}{\rankingplot{authors}{pine}}{Each Scopus author ID receives one credit per paper. Names are display labels. Ties are ordered by citation credit, then by ID.}
+\newpage
+\chapterline{05 \quad AFFILIATIONS}{Countries and institutions in author addresses}
+\panel{Countries in affiliation addresses}{\rankingplot{countries_observed}{pine}}{Each paper counts once per observed country. Only 84 records include affiliation data.}
+\finding{Sixty papers lack usable affiliation information. An address identifies an author’s affiliation, not the location of the participants or the sleep laboratory.}
+\vfill
+\panel{Selected institutions}{\rankingplot{selected_institutions}{iris}}{Papers matching six specified institution names, counted once per institution. This is a selection, not a complete ranking.}
+\newpage
+\chapterline{06 \quad TERMS}{Two ways of describing the literature}
+\panel{Author keywords}{\rankingplot{top_keywords}{pine}}{Paper counts after normalization. Of 144 publications, 78 have author keywords.}
+\finding{Merging variants increased author keyword counts for EEG from 14 to 27 papers, EOG from 12 to 22 and EMG from 8 to 13. The paper set stayed fixed.}
+\vfill
+\panel{Index keywords}{\rankingplot{index_keywords}{rust}}{Index terms are a separate field, present in 75 publications. Repetitions within a paper count once.}
+\newpage
+\chapterline{07 \quad SYNTHESIS}{How the themes connect}
+\panel{Author keyword communities}{\thememap}{Each point represents a theme. Higher centrality indicates stronger links to other themes; higher density indicates greater internal cohesion. Dashed lines mark mean ranks.}
+\finding{Three terms link the earlier EOG theme to the later EEG theme: EEG, EOG and sleep stage classification. A term can appear under a different theme label in each period.}
+\vfill
+\panel{Shared keywords across periods}{\themeflow}{Only connected themes appear. Line width is proportional to the number of shared terms. Connections indicate shared vocabulary, not changes in model performance.}
+\end{document}

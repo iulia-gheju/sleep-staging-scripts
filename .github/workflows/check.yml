@@ -34,3 +34,17 @@ jobs:
         with:
           packages: any::bibliometrix
       - run: Rscript --vanilla tests/conversion.R
+  figures:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: sudo apt-get update
+      - run: sudo apt-get install -y --no-install-recommends texlive-xetex texlive-pictures fonts-lmodern
+      - run: xelatex -interaction=nonstopmode -halt-on-error figures.tex
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sleep-staging-figures
+          path: figures.pdf
+          if-no-files-found: error

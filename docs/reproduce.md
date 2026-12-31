@@ -2,6 +2,8 @@
 
 [Project](../README.md) · [Search history](search.md) · [Methods](methods.md)
 
+For the additional OpenRefine and Bibliometrix run, see [Curated study](curated.md). The following instructions reproduce the original benchmark.
+
 ## 1. Set up R
 
 Use R 4.5.0 for the tested environment. Standard packages only: base, utils, stats, graphics, grDevices and tools. No package installation, API key, Python environment, Biblioshiny session or network connection is needed to run the scripts after download. Use an R installation with PNG support.

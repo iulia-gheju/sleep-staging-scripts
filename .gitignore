@@ -16,3 +16,11 @@ output/
 .Rproj.user/
 .Renviron
 .DS_Store
+!aggregate/plots/*.csv
+!openrefine/thesaurus.csv
+*.aux
+*.out
+*.log
+*.synctex.gz
+*.fmt
+*.tsv

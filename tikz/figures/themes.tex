@@ -1,0 +1,18 @@
+\newcommand{\thememap}{%
+\begingroup
+\pgfplotstableread[col sep=semicolon]{\plotdir/themes.csv}\themedata
+\pgfplotstablegetrowsof{\themedata}
+\pgfmathsetmacro{\axisend}{\pgfplotsretval+.75}
+\pgfmathsetmacro{\middle}{(\pgfplotsretval+1)/2}
+\begin{tikzpicture}
+\begin{axis}[sleep,xmin=.25,ymin=.25,xmax=\axisend,ymax=\axisend,
+ width=14cm,height=8cm,xtick distance=1,ytick distance=1,
+ xlabel={Centrality rank},ylabel={Density rank},ymajorgrids=false]
+\draw[ink!50,dashed] (axis cs:\middle,.25)--(axis cs:\middle,\axisend)
+  (axis cs:.25,\middle)--(axis cs:\axisend,\middle);
+\addplot[only marks,mark=*,mark size=4pt,pine,point meta=explicit symbolic,
+ nodes near coords={\pgfplotspointmeta},
+ nodes near coords style={font=\sffamily\small,text=ink,above=2pt,fill=white,inner sep=1pt}]
+ table[x=central,y=density,meta=label]{\themedata};
+\end{axis}
+\end{tikzpicture}\endgroup}

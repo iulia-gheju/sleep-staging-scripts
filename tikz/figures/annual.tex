@@ -1,0 +1,9 @@
+% #1 column, #2 axis title, #3 plot style
+\newcommand{\annualplot}[3]{%
+\begin{tikzpicture}
+\begin{axis}[sleep,height=7.1cm,ymin=0,enlarge x limits=.06,enlarge y limits={upper,value=.18},
+ xtick=data,xticklabel style={/pgf/number format/1000 sep={}},
+ ylabel={#2},nodes near coords,nodes near coords style={font=\sffamily\small}]
+\addplot[#3] table[col sep=semicolon,x=year,y=#1]{\plotdir/annual.csv};
+\end{axis}
+\end{tikzpicture}}

@@ -1,13 +1,14 @@
 # Read Scopus CSV as text, including identifiers with leading zeroes.
 read_export <- function(path) {
-  d <- read.csv(path, check.names=FALSE, colClasses="character", na.strings=NULL,
+  d <- read.csv(path, sep=if (tolower(tools::file_ext(path))=="tsv") "\t" else ",",
+                check.names=FALSE, colClasses="character", na.strings=NULL,
                 fileEncoding="UTF-8", fill=FALSE, comment.char="")
   names(d)[1] <- sub("^\ufeff", "", names(d)[1])
   if (names(d)[1] == "fg") names(d)[1] <- "Authors"
   required <- c("Title", "Year", "Cited by", "Author(s) ID", "Document Type", "Source title")
   missing <- setdiff(required, names(d))
   if (length(missing) || !any(c("EID","DOI") %in% names(d)))
-    stop("Check comma-separated Scopus headers and EID/DOI in ", basename(path),
+    stop("Check Scopus headers and EID/DOI in ", basename(path),
          ". Missing: ", paste(missing,collapse=", "))
   if (anyDuplicated(names(d))) stop("Duplicate headers: ", basename(path))
   for (field in c("EID","DOI","Author full names","Author Keywords","Index Keywords",

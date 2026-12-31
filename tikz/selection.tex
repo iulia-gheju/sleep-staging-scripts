@@ -1,0 +1,18 @@
+% Compare the historical saved merge with the independent R audit.
+\pgfplotstableread[col sep=comma]{reference/selection.csv}\selectiondata
+\newcommand{\flowcount}[3]{\pgfplotstablegetelem{#2}{#3}\of\selectiondata
+  \expandafter\edef\csname #1\endcsname{\pgfplotsretval}}
+\flowcount{rowcount}{0}{reported_merge}
+\flowcount{savedremoved}{1}{reported_merge}\flowcount{auditremoved}{1}{identifier_audit}
+\flowcount{savedkept}{2}{reported_merge}\flowcount{auditkept}{2}{identifier_audit}
+\flowcount{savedearly}{3}{reported_merge}\flowcount{auditearly}{3}{identifier_audit}
+\flowcount{lateexcluded}{4}{reported_merge}\flowcount{included}{5}{reported_merge}
+\begin{tikzpicture}[node distance=7mm]
+\node[detail=ocean,text width=9.6cm] (raw) {\phase{ocean}{Four Scopus exports}{\rowcount{} rows including overlaps. Check source, year, identifiers, document type and language.}};
+\node[detail=rust,below=of raw,xshift=-2.7cm] (a) {\phase{rust}{Saved merge}{\savedremoved{} removed; \savedkept{} retained for OpenRefine cleaning.}};
+\node[detail=ocean,below=of raw,xshift=2.7cm] (b) {\phase{ocean}{Independent R audit}{\auditremoved{} duplicate rows removed by DOI or EID; \auditkept{} retained.}};
+\node[detail=rust,below=of a] (c) {\phase{rust}{Publication years}{Exclude \savedearly{} before 2015 and \lateexcluded{} after 2024.}};
+\node[detail=ocean,below=of b] (d) {\phase{ocean}{Publication years}{Exclude \auditearly{} before 2015 and \lateexcluded{} after 2024.}};
+\node[detail=pine,text width=9.6cm,below=of c,xshift=2.7cm] (e) {\phase{pine}{\included{} publications in both paths}{Articles, conference papers and book chapters. Exclude known non-English records; flag missing language.}};
+\foreach \s/\t in {raw/a,raw/b,a/c,b/d,c/e,d/e} \draw[link] (\s)--(\t);
+\end{tikzpicture}

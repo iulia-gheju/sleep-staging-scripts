@@ -1,0 +1,8 @@
+\begin{tikzpicture}[node distance=7mm]
+\node[detail=rust,text width=9.6cm] (a) {\phase{rust}{01 \enspace OpenRefine export}{Harmonize author and index keywords separately. Review names against IDs and normalize affiliation strings. Export UTF-8 CSV or TSV.}};
+\node[detail=rust,below=of a,text width=9.6cm] (b) {\phase{rust}{02 \enspace R import and validation}{Check eligibility, serialize tagged text and parse with \texttt{convert2df}. Match each identifier, year and citation count back to Scopus.}};
+\node[detail=pine,below=of b,xshift=-2.7cm] (c) {\phase{pine}{03a \enspace Performance}{Calculate annual totals, citation indices and paper counts by entity.}};
+\node[detail=pine,below=of b,xshift=2.7cm] (d) {\phase{pine}{03b \enspace Science mapping}{Build networks and maps. Link period-specific themes via shared terms.}};
+\node[detail=iris,below=of c,xshift=2.7cm,text width=9.6cm] (e) {\phase{iris}{04 \enspace Check and publish}{Compare the two snapshots. Export only reviewed aggregates for PGFPlots; keep records and networks local.}};
+\foreach \s/\t in {a/b,b/c,b/d,c/e,d/e} \draw[link] (\s)--(\t);
+\end{tikzpicture}

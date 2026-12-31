@@ -4,7 +4,7 @@ options(stringsAsFactors=FALSE,warn=1)
 for (f in c("metrics","import","synthesis","figures")) source(paste0("R/",f,".R"))
 args <- commandArgs(trailingOnly=TRUE)
 mode <- if(length(args)) args[1] else "public"
-if (!mode %in% c("public","merged","exports")) stop("Choose public, merged or exports")
+if (!mode %in% c("public","merged","exports","curated")) stop("Choose public, merged, exports or curated")
 out <- file.path("output",mode)
 dir.create(out,recursive=TRUE,showWarnings=FALSE)
 # Track output per run; ephemeral files prevent stale maps from previous runs.
@@ -20,13 +20,20 @@ if (mode=="public") {
   metrics <- indicators(annual,cites,teams)
 } else {
   input <- if(length(args)>=2) args[2] else "data"
-  files <- if(mode=="merged") {
+  files <- if(mode=="curated") {
+    if(dir.exists(input)) file.path(input,"curated.csv") else input
+  } else if(mode=="merged") {
     if(dir.exists(input)) file.path(input,"Updated_bibliography.csv") else input
   } else if (length(args)>2) args[-1] else {
     file.path(input,paste0(c("Initial_bibliography","56","60","62"),".csv"))
   }
   if(any(!file.exists(files))) stop("Input missing. See docs/reproduce.md: ",paste(files[!file.exists(files)],collapse=", "))
   x <- prepare(files,work)
+  if (mode=="curated") {
+    source("R/convert.R")
+    source("R/bibliometrix_analysis.R")
+    analyze_curated(x,work)
+  }
   ids <- tokens(x[["Author(s) ID"]])
   if(any(lengths(ids)==0) || any(!grepl("^[0-9]+$",unlist(ids))))
     stop("Check semicolon-separated numeric author IDs. Keep them as text.")
@@ -60,8 +67,20 @@ bars(file.path(work,"citations.png"),annual$year,annual$citations,
 if(nrow(kw)) bars(file.path(work,"keywords.png"),kw$label,kw$papers,
      "Most frequent author keywords",paste("Papers with keywords:",kw$covered[1],"/  one count per term per paper"),TRUE)
 flow_plot(flow,work)
+if (mode=="curated") {
+  source("R/export_plot_data.R")
+  export_plots(work,file.path(work,"plots"))
+}
 capture.output(sessionInfo(),file=file.path(work,"session.txt"))
 expected <- read_at("reference","expected")
+if (mode=="curated") {
+  changes <- read_at("reference","curated_changes")
+  j <- match(changes$metric,expected$metric)
+  stopifnot(!anyNA(j))
+  save_table(data.frame(metric=changes$metric,original=expected$value[j],
+                        observed=unname(metrics[changes$metric])),work,"keyword_changes")
+  expected$value[j] <- changes$value
+}
 actual <- as_table(metrics)
 checks <- data.frame(metric=actual$metric,observed=actual$value,
                      expected=expected$value[match(actual$metric,expected$metric)])
@@ -73,13 +92,14 @@ for (field in c("papers","citations")) {
 checks$match <- !is.na(checks$observed) & abs(checks$observed-checks$expected)<1e-7
 save_table(checks,work,"checks")
 # Only discard files created by the previous successful run in this mode.
+if (mode=="curated") dir.create(file.path(out,"plots"),showWarnings=FALSE)
 manifest <- file.path(out,"generated.txt")
 if(file.exists(manifest)) {
   prior <- readLines(manifest)
-  prior <- prior[grepl("^[A-Za-z0-9_]+\\.(csv|png|txt)$",prior)]
+  prior <- prior[grepl("^(plots/)?[A-Za-z0-9_-]+\\.(csv|png|txt|rds)$",prior)]
   unlink(file.path(out,prior))
 }
-made <- list.files(work)
+made <- list.files(work,recursive=TRUE)
 stopifnot(all(file.rename(file.path(work,made),file.path(out,made))))
 unlink(work,recursive=TRUE)
 writeLines(made,manifest)
